@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Tally: Expense Tracker",
+        "subtitle": "Log spending day by day",
+        "description": "Know where your money goes, one day at a time.\n\nTally keeps expense tracking simple. Enter an amount, save it, and watch each expense appear in a clear list organized by day.\n\nMade for quick entries. Type an amount like 450 or 12.50 and you're done. Made a mistake? Delete an expense whenever you need to.\n\nPick the currency that suits you, so your amounts look the way you expect.\n\nSign in to keep your expenses safe in your account, so your records are saved and tied to you.\n\nThe app starts with a few example entries so you can see how everything looks before adding your own.\n\nTally is a calm, focused way to build a daily habit of tracking what you spend.",
+        "keywords": [
+          "budget",
+          "money",
+          "finance",
+          "cost",
+          "receipt",
+          "daily",
+          "wallet",
+          "currency",
+          "bills",
+          "save"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Tally: Expense Tracker",
+        "shortDescription": "Log what you spend and see your expenses organized day by day.",
+        "fullDescription": "Tally is a simple expense tracker for people who want a clear picture of their daily spending.\n\nAdd an expense by typing the amount, such as 450 or 12.50. Each entry shows up in your list, grouped day by day, so you can look back at what you spent and when. If you enter something by mistake, you can delete it in a tap.\n\nChoose the currency you want to use, so amounts match the money you actually spend. This makes the app a handy budget companion whether you are tracking groceries, transport, bills or small everyday purchases.\n\nSign in to save your expenses to your account and keep your records safe. A few example entries are included at the start, which helps you see how the list works before you add your own.\n\nThe design is clean and focused. There is nothing to configure before you begin: open the app, record a cost and move on with your day. Over time, those small entries add up to a useful log of your money habits.\n\nKey features:\n- Quick entry of amounts with decimals\n- Daily list of all your expenses\n- Delete entries you no longer need\n- Currency selection\n- Account sign-in to keep your data safe\n- Example entries to explore at first launch\n\nDownload it and start recording your spending today."
+      }
+    }
+  }
+}
