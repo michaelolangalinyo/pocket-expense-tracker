@@ -9,6 +9,8 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { ExpenseSync } from "../components/expense-sync";
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -17,7 +19,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +59,12 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = palette[scheme];
+  // The web header has no material of its own, so it takes the screen's ground.
+  const header =
+    Platform.OS === "web"
+      ? { headerStyle: { backgroundColor: colors.background }, headerShadowVisible: false, headerTintColor: colors.foreground }
+      : {};
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -86,12 +94,22 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <ExpenseSync />
+                  <LovableApiGate>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                        ...header,
+                      }}
+                    >
+                      <Stack.Screen name="index" options={{ headerShown: true, headerLargeTitleEnabled: true, title: "" }} />
+                      <Stack.Screen name="entry" options={{ headerShown: true, presentation: "modal", title: "New expense" }} />
+                      <Stack.Screen name="account" options={{ headerShown: true, title: "Account" }} />
+                      <Stack.Screen name="currency" options={{ headerShown: true, title: "Currency" }} />
+                      <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacy" }} />
+                    </Stack>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

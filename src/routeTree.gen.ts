@@ -10,33 +10,100 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiPublicExpensesRouteImport } from './routes/api/public/expenses'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicExpensesIdRouteImport } from './routes/api/public/expenses.$id'
+import { Route as ApiPublicExpensesImportRouteImport } from './routes/api/public/expenses.import'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicExpensesRoute = ApiPublicExpensesRouteImport.update({
+  id: '/api/public/expenses',
+  path: '/api/public/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicExpensesIdRoute = ApiPublicExpensesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicExpensesRoute,
+} as any)
+const ApiPublicExpensesImportRoute = ApiPublicExpensesImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => ApiPublicExpensesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/expenses/import': typeof ApiPublicExpensesImportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/expenses/import': typeof ApiPublicExpensesImportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/expenses/import': typeof ApiPublicExpensesImportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/expenses'
+    | '/api/public/version'
+    | '/api/public/expenses/$id'
+    | '/api/public/expenses/import'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/expenses'
+    | '/api/public/version'
+    | '/api/public/expenses/$id'
+    | '/api/public/expenses/import'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/expenses'
+    | '/api/public/version'
+    | '/api/public/expenses/$id'
+    | '/api/public/expenses/import'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiPublicExpensesRoute: typeof ApiPublicExpensesRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +115,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/expenses': {
+      id: '/api/public/expenses'
+      path: '/api/public/expenses'
+      fullPath: '/api/public/expenses'
+      preLoaderRoute: typeof ApiPublicExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/expenses/$id': {
+      id: '/api/public/expenses/$id'
+      path: '/$id'
+      fullPath: '/api/public/expenses/$id'
+      preLoaderRoute: typeof ApiPublicExpensesIdRouteImport
+      parentRoute: typeof ApiPublicExpensesRoute
+    }
+    '/api/public/expenses/import': {
+      id: '/api/public/expenses/import'
+      path: '/import'
+      fullPath: '/api/public/expenses/import'
+      preLoaderRoute: typeof ApiPublicExpensesImportRouteImport
+      parentRoute: typeof ApiPublicExpensesRoute
+    }
   }
 }
 
+interface ApiPublicExpensesRouteChildren {
+  ApiPublicExpensesIdRoute: typeof ApiPublicExpensesIdRoute
+  ApiPublicExpensesImportRoute: typeof ApiPublicExpensesImportRoute
+}
+
+const ApiPublicExpensesRouteChildren: ApiPublicExpensesRouteChildren = {
+  ApiPublicExpensesIdRoute: ApiPublicExpensesIdRoute,
+  ApiPublicExpensesImportRoute: ApiPublicExpensesImportRoute,
+}
+
+const ApiPublicExpensesRouteWithChildren =
+  ApiPublicExpensesRoute._addFileChildren(ApiPublicExpensesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPublicExpensesRoute: ApiPublicExpensesRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
